@@ -1,0 +1,20 @@
+<h1>投稿一覧画面</h1>
+
+<div>
+  <%= link_to "新規投稿", new_post_path %> |
+  <%= link_to "マイページへ", mypage_path %>
+</div>
+<hr>
+
+<% @posts.each do |post| %>
+  <div>
+    <p>投稿者：<%= post.user.name %></p>
+    <p>タイトル：<%= link_to post.title, post_path(post) %></p>
+    <% if post.image.attached? %>
+      <div>
+        <%= image_tag post.image, size: "300x300" %>
+      </div>
+    <% end %>
+  </div>
+  <hr>
+<% end %>
